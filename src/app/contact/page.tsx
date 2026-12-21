@@ -1,4 +1,5 @@
 import StickyBanner from "@/components/StickerBanner";
+import Turnstile from "@/components/Turnstile";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -102,6 +103,8 @@ export default async function ContactSection({ searchParams }: Props) {
                         </div>
                     </div>
                 </div>
+
+                <Turnstile />
 
                 <div className="mt-10">
                     <button

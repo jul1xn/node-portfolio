@@ -9,6 +9,27 @@ export async function POST(request: Request) {
         );
     }
 
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+
+    if (!turnstileSecret) {
+        throw new Error("TURNSTILE_SECRET_KEY is not defined");
+    }
+
+    const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body: new URLSearchParams({
+            secret: turnstileSecret,
+            response: String(body.get("cf-turnstile-response") ?? ""),
+        }),
+    });
+    const { success } = await verification.json();
+
+    if (!success) {
+        return NextResponse.redirect(
+            new URL("/contact?error=Verificatie mislukt, probeer het opnieuw.", request.url),
+        );
+    }
+
     const email = body.get("email");
     const firstName = body.get("first-name");
     const lastName = body.get("last-name");
