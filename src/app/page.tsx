@@ -5,7 +5,7 @@ import Terminal from "@/components/Terminal";
 import ViewFadeWrapper from "@/components/ViewFadeWrapper";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { brands } from "@/utils/site.config";
+import { brands, getAge } from "@/utils/site.config";
 
 export default function Home() {
   return (
@@ -19,7 +19,7 @@ export default function Home() {
             </div>
           </div>
           <p className="py-2">
-            Mijn naam is Julian Verwoerd, ik ben 17 jaar en tweedejaars student Software Developer. Ik ben
+            Mijn naam is Julian Verwoerd, ik ben {getAge()} jaar en derdejaars student Software Developer. Ik ben
             erg
             geïnteresseerd in technologie, design en programmeren. Tijdens mijn opleiding werk ik aan
             verschillende projecten en leer ik hoe je van een idee een goed werkende app maakt.

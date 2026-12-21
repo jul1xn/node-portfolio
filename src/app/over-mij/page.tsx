@@ -2,11 +2,12 @@ import { SquareArrowOutUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { getAge } from "@/utils/site.config";
 
 export const metadata: Metadata = {
   title: "Over mij",
   description:
-    "Meer informatie over Julian Verwoerd. 17 jaar software developer student uit Veenendaal. Expertise in backend, fullstack, game development en IoT projecten.",
+    `Meer informatie over Julian Verwoerd. ${getAge()} jaar software developer student uit Veenendaal. Expertise in backend, fullstack, game development en IoT projecten.`,
 };
 
 export default function AboutMe() {
@@ -17,7 +18,7 @@ export default function AboutMe() {
                     <h1 className="font-light">Over mij</h1>
                 </div>
                 <p className="py-2">
-                    Hoi! Ik ben Julian Verwoerd, 17 jaar en ik woon in Veenendaal. Ik zit op het mbo als Software
+                    Hoi! Ik ben Julian Verwoerd, {getAge()} jaar en ik woon in Veenendaal. Ik zit op het mbo als Software
                     Developer
                     en ben al vroeg begonnen met programmeren. Doordat ik autodidact ben heb ik veel dingen zelf
                     geleerd

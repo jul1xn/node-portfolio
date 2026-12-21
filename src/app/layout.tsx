@@ -7,6 +7,9 @@ import "dotenv/config";
 import { FOOTER_LINKS, HEADER_LINKS, url } from "@/utils/site.config";
 import TailwindDebug from "@/components/TailwindDebug";
 
+// Pagina's één keer per uur opnieuw renderen, zodat leeftijd en copyright-jaar actueel blijven
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: {
     default: "Julian Verwoerd | Software Developer Portfolio",

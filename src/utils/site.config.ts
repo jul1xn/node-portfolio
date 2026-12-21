@@ -1,6 +1,17 @@
 import * as Brands from "@/utils/brands.utils";
 
 export const url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export function getAge() {
+  const birthDate = new Date(2008, 11, 19);
+  const today = new Date();
+  const age = today.getFullYear() - birthDate.getFullYear();
+  const hadBirthday =
+    today.getMonth() > birthDate.getMonth() ||
+    (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate());
+
+  return hadBirthday ? age : age - 1;
+}
 export const brands = [
   {
     name: "C#",
